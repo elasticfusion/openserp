@@ -314,6 +314,7 @@ func (b *Browser) launchBrowser() error {
 	l := launcher.New().Leakless(opts.IsLeakless).
 		Set("lang", browserLaunchLanguage(opts)).
 		Set("disable-blink-features", "AutomationControlled").
+		Set("no-sandbox").
 		Delete("enable-automation")
 	if opts.IsHeadless {
 		// Initial window only; per-page setDeviceMetricsOverride is what pages see. Sized for the 1920x1080 swiftshader profiles that run on Docker.
