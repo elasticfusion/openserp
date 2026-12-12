@@ -19,7 +19,10 @@ WORKDIR /usr/src/app
 # wget: used by HEALTHCHECK (localhost, no TLS, so ca-certificates not required).
 # mupdf-tools: mutool reads the text layer of PDF URLs for /extract.
 # tini: reaps orphaned Chrome children, which would otherwise pile up as zombies when openserp is PID 1.
+# apt-get upgrade: the pinned base still ships fixable HIGH CVEs (libc, openssl, zstd - trivy
+# 2026-12-12); a browser that loads untrusted pages runs on it, so its packages are brought current.
 RUN apt-get update \
+  && apt-get upgrade -y --no-install-recommends \
   && apt-get install -y --no-install-recommends wget mupdf-tools tini \
   && rm -rf /var/lib/apt/lists/* \
   && getent passwd chrome >/dev/null 2>&1 || useradd --create-home --uid 1001 --shell /bin/bash chrome \
